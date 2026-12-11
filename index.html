@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سایت قرآنی | گالری قاریان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-950:#04160f;
+    --green-900:#062b1d;
+    --green-800:#0a3d2a;
+    --green-700:#0e5236;
+    --gold:#d4af37;
+    --gold-light:#f0d98c;
+    --cream:#f6f1e4;
+    --ink:#1d2b25;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Vazirmatn',Tahoma,'Segoe UI',sans-serif;
+    background:var(--green-950);
+    color:var(--cream);
+    line-height:1.8;
+  }
+
+  /* ===== decorative pattern ===== */
+  .pattern{
+    position:fixed;inset:0;z-index:-1;opacity:.05;pointer-events:none;
+    background-image:
+      radial-gradient(circle at 25% 25%, var(--gold) 1.2px, transparent 1.3px),
+      radial-gradient(circle at 75% 75%, var(--gold) 1.2px, transparent 1.3px);
+    background-size:46px 46px;
+  }
+
+  /* ===== header ===== */
+  header{
+    text-align:center;
+    padding:52px 20px 42px;
+    background:linear-gradient(180deg, var(--green-900) 0%, var(--green-800) 60%, transparent 100%);
+    border-bottom:1px solid rgba(212,175,55,.25);
+    position:relative;
+  }
+  .bismillah{
+    font-family:'Amiri',serif;
+    font-size:clamp(1.6rem,4vw,2.6rem);
+    color:var(--gold-light);
+    margin-bottom:14px;
+  }
+  header h1{
+    font-size:clamp(2rem,6vw,3.2rem);
+    font-weight:900;
+    color:#fff;
+    letter-spacing:1px;
+  }
+  header h1 span{color:var(--gold)}
+  .subtitle{
+    margin-top:10px;
+    color:#cfe3d6;
+    font-size:clamp(.95rem,2.5vw,1.15rem);
+    font-weight:300;
+  }
+  .ornament{
+    display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px;
+  }
+  .ornament::before,.ornament::after{
+    content:"";height:1px;width:min(140px,26vw);
+    background:linear-gradient(90deg,transparent,var(--gold));
+  }
+  .ornament::after{background:linear-gradient(90deg,var(--gold),transparent)}
+  .ornament .diamond{
+    width:12px;height:12px;background:var(--gold);
+    transform:rotate(45deg);border-radius:2px;
+  }
+
+  /* ===== sections ===== */
+  main{max-width:1200px;margin:0 auto;padding:0 20px 60px}
+  .section-title{
+    display:flex;align-items:center;gap:16px;
+    margin:56px 0 30px;
+  }
+  .section-title h2{
+    font-size:clamp(1.4rem,4vw,2rem);
+    font-weight:800;color:var(--gold-light);
+    white-space:nowrap;
+  }
+  .section-title .line{flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+  .section-title .badge{
+    background:rgba(212,175,55,.12);
+    border:1px solid rgba(212,175,55,.4);
+    color:var(--gold-light);
+    font-size:.85rem;padding:4px 14px;border-radius:999px;white-space:nowrap;
+  }
+
+  /* ===== reciter gallery (top of page) ===== */
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+    gap:26px;
+  }
+  .card{
+    background:linear-gradient(160deg,var(--green-800),var(--green-900));
+    border:1px solid rgba(212,175,55,.3);
+    border-radius:18px;
+    overflow:hidden;
+    transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  }
+  .card:hover{
+    transform:translateY(-8px);
+    border-color:var(--gold);
+    box-shadow:0 18px 40px rgba(0,0,0,.55), 0 0 0 1px rgba(212,175,55,.35);
+  }
+  .photo{
+    position:relative;
+    aspect-ratio:3/4;
+    overflow:hidden;
+    background:var(--green-900);
+  }
+  .photo img{
+    width:100%;height:100%;
+    object-fit:cover;object-position:center 22%;
+    transition:transform .5s ease;
+  }
+  .card:hover .photo img{transform:scale(1.07)}
+  .photo::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 62%,rgba(4,22,15,.85) 100%);
+    pointer-events:none;
+  }
+  .info{
+    text-align:center;
+    padding:16px 12px 20px;
+  }
+  .info .name{
+    font-size:1.12rem;
+    font-weight:800;
+    color:#fff;
+    line-height:1.6;
+  }
+  .info .country{
+    display:inline-block;
+    margin-top:7px;
+    font-size:.8rem;
+    color:var(--gold-light);
+    background:rgba(212,175,55,.1);
+    border:1px solid rgba(212,175,55,.35);
+    padding:2px 14px;
+    border-radius:999px;
+  }
+  .info .qari-mark{
+    margin-top:10px;font-size:.78rem;color:#9fbfae;
+  }
+
+  /* ===== verse of the day ===== */
+  .verse-card{
+    background:linear-gradient(150deg,var(--green-800),var(--green-900));
+    border:1px solid rgba(212,175,55,.35);
+    border-radius:22px;
+    padding:46px 34px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .verse-card::before,.verse-card::after{
+    content:"❝";position:absolute;font-size:6rem;color:rgba(212,175,55,.15);
+    font-family:serif;top:-8px;right:22px;
+  }
+  .verse-card::after{left:22px;right:auto;top:auto;bottom:-30px;transform:rotate(180deg)}
+  .verse-text{
+    font-family:'Amiri',serif;
+    font-size:clamp(1.5rem,4.5vw,2.3rem);
+    color:var(--gold-light);
+    margin-bottom:16px;
+    line-height:2;
+  }
+  .verse-ref{
+    font-size:.95rem;color:#cfe3d6;
+  }
+  .verse-ref b{color:var(--gold)}
+
+  /* ===== footer ===== */
+  footer{
+    border-top:1px solid rgba(212,175,55,.25);
+    background:var(--green-900);
+    text-align:center;
+    padding:30px 20px;
+    color:#9fbfae;font-size:.9rem;font-weight:300;
+  }
+  footer .b{font-family:'Amiri',serif;color:var(--gold-light);font-size:1.25rem;margin-bottom:8px}
+
+  /* ===== qari modal ===== */
+  .modal-overlay{
+    position:fixed;inset:0;z-index:100;
+    background:rgba(2,12,8,.85);backdrop-filter:blur(6px);
+    display:none;align-items:flex-start;justify-content:center;
+    overflow-y:auto;padding:4vh 16px;
+  }
+  .modal-overlay.open{display:flex}
+  .modal{
+    background:linear-gradient(160deg,var(--green-800),var(--green-950));
+    border:1px solid rgba(212,175,55,.35);
+    border-radius:22px;max-width:960px;width:100%;
+    position:relative;margin:auto 0;
+    animation:pop .3s ease;
+  }
+  @keyframes pop{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .modal-close{
+    position:absolute;top:14px;left:14px;z-index:5;
+    width:38px;height:38px;border-radius:50%;
+    background:rgba(4,22,15,.75);border:1px solid rgba(212,175,55,.5);
+    color:var(--gold-light);font-size:1.25rem;line-height:1;cursor:pointer;
+  }
+  .modal-close:hover{background:var(--gold);color:var(--green-950)}
+  .modal-hero{
+    display:flex;gap:22px;align-items:center;
+    padding:26px 28px;border-bottom:1px solid rgba(212,175,55,.25);
+    background:rgba(212,175,55,.06);border-radius:22px 22px 0 0;
+  }
+  .modal-photo{
+    width:108px;height:140px;object-fit:cover;object-position:center 20%;
+    border-radius:14px;border:1px solid rgba(212,175,55,.5);flex-shrink:0;
+  }
+  .modal-name{font-size:1.55rem;font-weight:900;color:#fff;line-height:1.6}
+  .modal-country{
+    display:inline-block;margin-top:4px;font-size:.82rem;
+    color:var(--gold-light);background:rgba(212,175,55,.1);
+    border:1px solid rgba(212,175,55,.4);padding:2px 14px;border-radius:999px;
+  }
+  .modal-tagline{color:#cfe3d6;font-size:.92rem;font-weight:300;margin-top:8px}
+  .modal-body{padding:24px 28px 34px}
+  .modal-body h4{color:var(--gold-light);font-size:1.15rem;margin:26px 0 6px}
+  .modal-body h4:first-child{margin-top:4px}
+  .bio{color:#d7e6dc;font-weight:300;font-size:.97rem;line-height:2;text-align:justify}
+  .bio p{margin-bottom:10px}
+  .tracks{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+  .track{background:rgba(255,255,255,.03);border:1px solid rgba(212,175,55,.22);border-radius:14px;overflow:hidden}
+  .track:hover{border-color:rgba(212,175,55,.5)}
+  .thumb{position:relative;aspect-ratio:16/9;cursor:pointer;background:#000}
+  .thumb img{width:100%;height:100%;object-fit:cover;opacity:.85}
+  .thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .play-btn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  .play-btn span{
+    width:52px;height:52px;border-radius:50%;
+    background:rgba(212,175,55,.92);color:var(--green-950);
+    display:flex;align-items:center;justify-content:center;font-size:1.25rem;
+    box-shadow:0 6px 18px rgba(0,0,0,.5);transition:transform .25s;
+  }
+  .track:hover .play-btn span{transform:scale(1.1);background:var(--gold)}
+  .type-badge{
+    position:absolute;top:8px;right:8px;
+    background:rgba(4,22,15,.8);border:1px solid rgba(212,175,55,.45);
+    color:var(--gold-light);font-size:.72rem;padding:2px 10px;border-radius:999px;
+  }
+  .track-meta{padding:12px 14px 14px}
+  .track-title{color:#fff;font-size:.9rem;font-weight:500;line-height:1.7}
+  .maqam-badge{
+    display:inline-block;margin-top:8px;font-size:.74rem;
+    color:var(--gold-light);background:rgba(212,175,55,.12);
+    border:1px solid rgba(212,175,55,.4);padding:2px 12px;border-radius:999px;
+  }
+  .maqam-badge.nahavand{
+    background:rgba(212,175,55,.3);border-color:var(--gold);color:#fff;font-weight:700;
+  }
+  .dur-badge{
+    display:inline-block;margin-top:8px;margin-right:8px;font-size:.74rem;
+    color:#a8c4b3;background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.12);padding:2px 10px;border-radius:999px;
+  }
+  .gallery .card{cursor:pointer}
+  @media (max-width:640px){
+    .modal-hero{flex-direction:column;text-align:center}
+    .tracks{grid-template-columns:1fr}
+    .modal-body{padding:20px 16px 28px}
+  }
+  @media (max-width:560px){
+    .gallery{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+    .info .name{font-size:.95rem}
+  }
+</style>
+</head>
+<body>
+<div class="pattern"></div>
+
+<header>
+  <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <h1>سایت <span>قرآنی</span></h1>
+  <p class="subtitle">تلاوت ناب قرآن کریم با صدای بزرگان و استادان قرائت</p>
+  <div class="ornament"><span class="diamond"></span></div>
+</header>
+
+<main>
+
+  <!-- گالری قاریان — بخش ابتدایی سایت -->
+  <section id="qaris">
+    <div class="section-title">
+      <h2>🎙️ قاریان قرآن کریم</h2>
+      <span class="badge">۹ استاد برگزیده</span>
+      <span class="line"></span>
+    </div>
+
+    <div class="gallery">
+
+      <div class="card">
+        <div class="photo"><img src="images/minshawi.jpg?v=2" alt="محمد صدیق منشاوی" loading="eager"></div>
+        <div class="info">
+          <div class="name">محمد صدیق منشاوی</div>
+          <span class="country"> مصر</span>
+          <div class="qari-mark">شیخ القراء — تلاوت مغنی و تحقیق</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="photo"><img src="images/abdulbasit.jpg" alt="عبد الباسط" loading="eager"></div>
+        <div class="info">
+          <div class="name">عبدالباسط</div>
+          <span class="country"> مصر</span>
+          <div class="qari-mark">امام القراء — نابغه تلاوت مجود</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="photo"><img src="images/mustafaismail.jpg" alt="مصطفی اسماعیل" loading="lazy"></div>
+        <div class="info">
+          <div class="name">مصطفی اسماعیل</div>
+          <span class="country"> مصر</span>
+          <div class="qari-mark">استاد بی‌بدیل قرائت قرآنی</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="photo"><img src="images/shahat.jpg" alt="محمود شهات محمد انور" loading="lazy"></div>
+        <div class="info">
+          <div class="name">محمود شهات محمد انور</div>
+          <span class="country"> مصر</span>
+          <div class="qari-mark">قاری جوان با صدای گرم و دلنشین</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="photo"><img src="images/ghalwash.jpg?v=2" alt="راغب مصطفى غلوش" loading="lazy"></div>
+        <div class="info">
+          <div class="name">راغب مصطفى غلوش</div>
+          <span class="country"> مصر</span>
+          <div class="qari-mark">قاری مسجد الدسوقی؛ از اعلام قرائت مصر</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="photo"><img src="images/saeedmoslem.jpg" alt="سعید مسلم" loading="lazy"></div>
+        <div class="info">
+          <div class="name">سعید مسلم</div>
+          <span class="country"> مصر</span>
+          <div class="qari-mark">قاری نابینا؛ مشهور به شیخ بدوی</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="photo"><img src="images/abolghasemi.jpg" alt="احمد ابوالقاسمی" loading="lazy"></div>
+        <div class="info">
+          <div class="name">احمد ابوالقاسمی</div>
+          <span class="country"> ایران</span>
+          <div class="qari-mark">استاد برجسته تلاوت و ترتیل</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="photo"><img src="images/helw.jpg" alt="حسنین الحلو" loading="lazy"></div>
+        <div class="info">
+          <div class="name">حسنین الحلو</div>
+          <span class="country"> عراق</span>
+          <div class="qari-mark">خادم القرآن — قرائت خاشع و عاطفی</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="photo"><img src="images/shakernejad.jpg?v=2" alt="حامد شاکرنژاد" loading="lazy"></div>
+        <div class="info">
+          <div class="name">حامد شاکرنژاد</div>
+          <span class="country"> ایران</span>
+          <div class="qari-mark">قاری بین‌المللی؛ حافظ کل قرآن</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- آیه برگزیده -->
+  <section id="verse">
+    <div class="section-title">
+      <h2>📖 آیه برگزیده</h2>
+      <span class="line"></span>
+    </div>
+    <div class="verse-card">
+      <p class="verse-text" id="verseText">وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَل مِّن مُّدَّكِرٍ</p>
+      <p class="verse-ref" id="verseRef">سوره <b>قمر</b> — آیه <b>۱۷</b></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="b">إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ</div>
+  <p>سایت قرآنی — گنجینه تلاوت قاریان بزرگ ایران و جهان اسلام</p>
+</footer>
+
+<div class="modal-overlay" id="qariModal">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-hero">
+      <img class="modal-photo" id="mPhoto" src="" alt="">
+      <div>
+        <div class="modal-name" id="mName"></div>
+        <span class="modal-country" id="mCountry"></span>
+        <p class="modal-tagline" id="mTagline"></p>
+      </div>
+    </div>
+    <div class="modal-body">
+      <h4>📜 زندگی‌نامه</h4>
+      <div class="bio" id="mBio"></div>
+      <h4 id="mVideosTitle">🎬 بهترین تلاوت‌ها</h4>
+      <div class="tracks" id="mVideos"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const QARIS = [
+{
+  key:'minshawi', short:'منشاوی', name:'محمد صدیق منشاوی', country:' مصر',
+  tagline:'شیخ القراء — تلاوت مغنی و تحقیق', photo:'images/minshawi.jpg',
+  bio:[
+    'محمد صدیق منشاوی (۱۹۲۰–۱۹۶۹) در ۲۰ ژانویه ۱۹۲۰ (محرم ۱۳۳۸ قمری) در روستای منشأ در استان سوهاج مصر به دنیا آمد؛ در خاندانی که قرائت، میراث پدری‌اش بود. پدرش شیخ صدیق منشاوی و پدربزرگش شیخ طیب منشاوی هر دو از قرای مشهور مصر بودند و این زنجیره در نسل‌های پیش‌تر نیز ادامه داشت؛ حتی دو برادرش، محمود و احمد، نیز قاری شدند. او در هشت‌سالگی حافظ کل قرآن شد و همان کودکی در محافل روستا نخستین قرائت‌هایش را آغاز کرد.',
+    'نخستین گام رسمی او سال ۱۹۵۲ در استان سوهاج بود و اندکی بعد به‌عنوان قاری رادیو مصر پذیرفته شد؛ جایگاهی که صدای خاشع و سوگوارش را برای میلیون‌ها شنونده به تجربه‌ای روحانی بدل کرد. او مصحف مرتل کامل را بروایت حفص از عاصم ضبط کرد و کمیته‌ای از بزرگان علم قراءت، تلاوت کامل او را روی ۸۲ نوار گواهی و اجازه داد. ضبط‌های او در مسجدالاقصی و مساجد کویت، سوریه و لیبی و تلاوت مشهور سال ۱۹۶۵ از جواهر ماندگار تاریخ قرائت است و تلاوت سوره رحمنش هنوز از محبوب‌ترین ضبط‌های تاریخ است.',
+    'کشورهای اندونزی، سوریه، لبنان و پاکستان به او نشان و افتخار دادند و فرزندانش — به‌ویژه محمود صدیق منشاوی — راه پدر را ادامه دادند. شیخ از سال ۱۹۶۶ به بیماری واریس مری مبتلا شد اما تا واپسین روزهای عمر تلاوت را رها نکرد و سرانجام در ۲۰ ژوئن ۱۹۶۹ در ۴۹ سالگی در قاهره چشم از جهان فروبست؛ میراث او امروز یکی از گنجینه‌های آموزش قرائت در جهان اسلام است.',
+  ],
+  videos:[
+    {t:'سوره اسراء — المسجد الاقصی، فلسطین ۱۹۶۴', m:'نهاوند', id:'j46u04l', p:'https://static.cdn.asset.aparat.com/avt/45003819-7099-l__6949.jpg?width=900&quality=90&secret=E3lqJ4luLyoJWm2-fwsDeA', dur:1584, ty:'video'},
+    {t:'سوره کهف — ویدیو کلیپ ترتیل', m:'رست', id:'OTiNk', p:'https://static.cdn.asset.aparat.com/avt/8849851-1411-l__5236.jpg?width=900&quality=90&secret=I93zmaauAQYO0bP76wm7FQ', dur:2095, ty:'video'},
+    {t:'سوره کهف آیات ۲۲–۲۴ با ترجمه فارسی', m:'حجاز', id:'i65husq', p:'https://static.cdn.asset.aparat.com/avt/14567686-3807-l__7537.jpg?width=900&quality=90&secret=n02o03UKbvLBtCsA0gwQRg', dur:266, ty:'video'},
+    {t:'سوره‌های یس، رحمن، واقعه و ملک — برای رزق و شفا', m:'عجم', id:'xufd7h9', p:'https://static.cdn.asset.aparat.com/avt/64347772-8768-l__5098.jpg?width=900&quality=90&secret=gtvvxqg6_nw_z3qdXFXogQ', dur:5933, ty:'video'}
+  ]
+},
+{
+  key:'abdulbasit', short:'عبدالباسط', name:'عبدالباسط', country:' مصر',
+  tagline:'امام القراء — نابغه تلاوت مجود', photo:'images/abdulbasit.jpg',
+  bio:[
+    'عبدالباسط محمد عبدالصمد (۱۹۲۷–۱۹۸۸) در سال ۱۹۲۷ در روستای المراعزه از توابع ارمنت در استان قنای مصر چشم به جهان گشود و در ده‌سالگی قرآن را نزد شیخ محمد امیر، شیخ مکتب روستای خود، حفظ کرد. سپس نزد شیخ محمد سلیم حماده قراءات را فراگرفت و متن شاطبیه — مفتاح هفت قرائت مشهور — را از بر شد؛ تسلطی که بعدها لقب‌های «الحنجرة الذهبیه» (حلق طلایی)، «کروان الجنه» و «صوت مکه» را برایش به ارمغان آورد.',
+    'او از سال ۱۹۵۱ قاری رادیو مصر شد و نخستین سفر خارجی‌اش در سال ۱۹۵۲ برای حج بود؛ سفری که ضبط‌هایش در حریم مسجدالحرام، لقب «صوت مکه» را ماندگار کرد. او در دهه‌های پس از آن از اندونزی و هند تا آفریقای جنوبی، سوریه، عراق، فلسطین و حتی آمریکا، فرانسه و انگلستان سفر کرد و تلاوت‌های مرتل و مجودش — از مجالس مسجد امام حسین(ع) قاهره تا سالن‌های بزرگ آسیا — معیار آموزش حفظ قرآن در جهان شد. در سال ۱۹۸۴ نیز به مقام نقیب (رئیس) قرای مصر برگزیده شد.',
+    'ژست معروف «دست بر گونه» هنگام تلاوت، تصویری ماندگار از اوست. وی در ۳۰ نوامبر ۱۹۸۸ در قاهره بر اثر عوارض دیابت و التهاب کبد درگذشت؛ مراسم تشییع او با حضور سفیران بسیاری از کشورها و با پیام پادشاهان و رؤسای جمهور برگزار شد و جهان اسلام یکی از نابغه‌ترین قرای تاریخ را بدرقه کرد.',
+  ],
+  videos:[
+    {t:'تلاوت اعجازی در مسجد امام حسین(ع) قاهره', m:'حجاز', id:'m7255mb', p:'https://static.cdn.asset.aparat.com/avt/2387603-2005-l__1868.jpg?width=900&quality=90&secret=sylyjpF3-17VbmEROkwEwg', dur:2593, ty:'video'},
+    {t:'تلاوت فوق زیبا در مسجد امام حسین(ع) قاهره', m:'نهاوند', id:'b354ci0', p:'https://static.cdn.asset.aparat.com/avt/51809529-4579-l__1174.jpg?width=900&quality=90&secret=zhoG2qcAxQ2ylzsEDaiEAw', dur:473, ty:'video'},
+    {t:'سوره مؤمنون و فصلت — مسجد امام حسین قاهره، ۱۹۷۰', m:'بیات', id:'sxkz813', p:'https://static.cdn.asset.aparat.com/avt/61069355-5630-l__6346.jpg?width=900&quality=90&secret=UaAs_cMJgmAYJaehsGlSow', dur:571, ty:'video'},
+    {t:'تلاوت در مسجد امام حسین(ع) قاهره', m:'رست', id:'h04d4h7', p:'https://static.cdn.asset.aparat.com/avt/2381148-1162-l__9470.jpg?width=900&quality=90&secret=FN79Xhvd2csj5_3EdqNRNw', dur:522, ty:'video'}
+  ]
+},
+{
+  key:'mustafaismail', short:'مصطفی اسماعیل', name:'مصطفی اسماعیل', country:' مصر',
+  tagline:'استاد بی‌بدیل قرائت قرآنی', photo:'images/mustafaismail.jpg',
+  bio:[
+    'مصطفی اسماعیل (۱۹۰۵–۱۹۷۸) در ۱۷ ژوئن ۱۹۰۵ در روستای میت غزال استان غربیه مصر به دنیا آمد و پیش از دوازده‌سالگی در مکتب روستا حافظ کل قرآن شد. او در معهد احمدی طنطا به فراگیری قراءات و قواعد تجوید پرداخت و نزد شیخ ادریس فاخر — استاد اصلی‌اش — تجوید را به کمال رساند و کل قرآن را سی بار با او مرور کرد؛ گوشه‌چشمی به تلاوت‌های شیخ محمد رفعت هم داشت و رفعت آینده درخشانش را پیش‌بینی کرد.',
+    'شانزده‌ساله بود که در مجلس ترحیم حسین پاشا قصبه در طنطا تلاوتی کرد که شاهزاده محمد علی نایب‌السلطنه و سعد زغلول را به شگفتی انداخت؛ آغاز راهی که او را به نخستین قاری‌ای بدل کرد که بی‌آزمون به رادیو مصر راه یافت و سپس پادشاه فاروق او را به قاری دربار برگزید. تسلط او بر بیش از ۱۹ مقام لحن با همه شعبش و گذر هنرمندانه میان مقام‌ها با نفسی دراز، امضای شخصی قرائتش شد؛ بیش از ۱۳۰۰ تلاوت از او به‌جامانده که هنوز از رادیوهای قرآن پخش می‌شود.',
+    'او به حدود ۲۵ کشور عربی و اسلامی سفر کرد؛ در شب معراج سال ۱۹۶۰ در مسجدالاقصی تلاوت کرد، در سال ۱۹۷۷ به انتخاب انور سادات در هیئت رسمی بیت‌المقدس حضور یافت و نشان‌هایی از مصر، سوریه، لبنان، مالزی و تانزانیا دریافت داشت. مصطفی اسماعیل سرانجام در ۲۶ دسامبر ۱۹۷۸ بر اثر خونریزی مغزی در اسکندریه درگذشت و بنا به وصیتش در خانه‌اش در روستای میت غزال به خاک سپرده شد.',
+  ],
+  videos:[
+    {t:'ویدیو نادر ۱۹۷۵ — سوره انفال، تلویزیون مصر', m:'نهاوند', id:'v48jqa7', p:'https://static.cdn.asset.aparat.com/avt/32238976-5147-l__6719.jpg?width=900&quality=90&secret=tfRUFErsnd-iLHp0yEewZg', dur:786, ty:'video'},
+    {t:'تلاوت تصویری بسیار زیبای شیخ مصطفی اسماعیل', m:'رست', id:'0jli5', p:'https://static.cdn.asset.aparat.com/avt/52288541-2691-l__5625.jpg?width=900&quality=90&secret=Eu2fgQQ4FxFcwC4J5OS8AQ', dur:506, ty:'video'},
+    {t:'تلاوت تصویری سوره مريم', m:'حجاز', id:'flJDh', p:'https://static.cdn.asset.aparat.com/avt/7248010-9897-l__8957.jpg?width=900&quality=90&secret=Z2ioEqIkPonnIlJM0DOCvQ', dur:746, ty:'video'},
+    {t:'مقطع شاهکار — سوره مريم', m:'عجم', id:'a11w4it', p:'https://static.cdn.asset.aparat.com/avt/57930282-9620-l__3897.jpg?width=900&quality=90&secret=-rOmDvmZGq70VkWR7GT19g', dur:132, ty:'video'}
+  ]
+},
+{
+  key:'shahat', short:'محمود شهات', name:'محمود شهات محمد انور', country:' مصر',
+  tagline:'قاری جوان با صدای گرم و دلنشین', photo:'images/shahat.jpg',
+  bio:[
+    'محمود الشحات محمد انور، متولد ۱۰ سپتامبر ۱۹۸۴ در استان دقهلیه مصر، فرزند شیخ «الشحات محمد انور» (۱۹۵۰–۲۰۰۸) است؛ شیخی که از سال ۱۹۷۹ قاری رادیو مصر بود، به «الشیخ الصغیر» شهرت داشت و کل قرآن را مرتل ثبت کرد. محمود در همین خاندان بالید و در دوازده‌سالگی زیر نظر پدر حافظ کل قرآن شد و در همان نوجوانی مقام نخست مسابقات قرآنی را به دست آورد.',
+    'قرائت‌های خاشع و پرشور او در مساجد و مجالس مصر — و محافل رمضان کشورهایی چون امارات و ایران — میلیون‌ها بار دیده و شنیده شده و او را به یکی از محبوب‌ترین قاریان نسل جدید جهان تبدیل کرده است؛ تلاوت‌هایی که آمیزه‌ای از خشوع، نوحه و قدرت لحن است و نشان می‌دهد فرزند، میراث‌دار گرمای صدای پدر است.',
+    'آکادمی آمریکایی نیویورک برای تأثیر تلاوت او بر خانواده و جامعه، دکترای افتخاری به او اعطا کرده است؛ عنوانی کمیاب میان قاریان. امروز محمود شهات از چهره‌های ثابت محافل بزرگ قرآنی مصر و جهان اسلام و یکی از پربازدیدترین قاریان در فضای مجازی است.',
+  ],
+  videos:[
+    {t:'اختتامیه مسابقات بین‌المللی ۹۴', m:'نهاوند', id:'q60t088', p:'https://static.cdn.asset.aparat.com/avt/2480548-5697-l__5386.jpg?width=900&quality=90&secret=SueprJNebQw6ol7HNSUUSQ', dur:1591, ty:'video'},
+    {t:'تلاوت استاد محمود شحات محمد انور', m:'رست', id:'xtl5b0c', p:'https://static.cdn.asset.aparat.com/avt/63760006-1920-l__4668.jpg?width=900&quality=90&secret=RTha7AIJx_McmktsOZu3Jg', dur:691, ty:'video'},
+    {t:'سوره طه — جدید ۲۰۲۴', m:'بیات', id:'vxg5o0u', p:'https://static.cdn.asset.aparat.com/avt/61933770-2679-l__7333.jpg?width=900&quality=90&secret=bjkJRuHauh2GzSnIOqma6g', dur:3238, ty:'video'},
+    {t:'سوره نبأ، بلد و شمس — ۲۰۱۷', m:'عجم', id:'l211q23', p:'https://static.cdn.asset.aparat.com/avt/17143472-1511-l__2494.jpg?width=900&quality=90&secret=BwgCQYrz80VtsOfJb5vLpA', dur:2334, ty:'video'}
+  ]
+},
+{
+  key:'ghalwash', short:'غلوش', name:'راغب مصطفى غلوش', country:' مصر',
+  tagline:'قاری مسجد الدسوقی؛ از اعلام قرائت مصر', photo:'images/ghalwash.jpg',
+  bio:[
+    'راغب مصطفى غلوش (۱۹۳۸–۲۰۱۶) در ۵ ژوئیه ۱۹۳۸ در روستای برما از توابع طنطا در استان غربیه مصر به دنیا آمد؛ پیش از ده‌سالگی حافظ کل قرآن شد و تجوید و قواعد قرائت را نزد شیخ عبدالغنی الشرقاوی در طنطا آموخت. در چهارده‌سالگی در روستاهای اطراف نام‌برده شد، پانزده‌ساله بود که در رمضان ۱۹۵۳ به مجالس قرائت دعوت شد و در دوران خدمت سربازی (۱۹۵۸) در مسجد امام حسین(ع) قاهره تلاوت کرد.',
+    'در سال ۱۹۶۲ در ۲۲سالگی به رادیو مصر راه یافت و جوان‌ترین قاری دوره طلایی رادیو قرآن شد؛ شهرتی که سال‌ها بعد با عنوان «شاویش القراء و افلاطون النغم القرآنی» (سالار قرای و افلاطون نغم قرآنی) تکمیل شد. صدای نیرومند و اجراهای مجلدی او در محافل رمضان و مولدهای مصر افسانه‌ای است و تلاوت سوره‌هایی چون رحمن، مریم و ذاریات از او از جواهر قرائت مجود قرن اخیر به شمار می‌رود.',
+    'او به بیشتر کشورهای عربی و اسلامی سفر کرد؛ از کویت و امارات و عربستان تا ایران — که سی سال پیاپی هر رمضان به آن می‌رفت و در محافل آن اذان به شیوه شیعیان نیز ادا می‌کرد — و ضبط‌هایش سال‌ها از رادیوهای حاشیه خلیج فارس پخش شد. غلوش سرانجام در ۴ فوریه ۲۰۱۶ پس از سال‌ها بیماری در مرکز پزشکی طنطا در ۷۷سالگی درگذشت و مصر یکی از اعلام بزرگ قرائت را بدرقه کرد.',
+  ],
+  videos:[
+    {t:'سوره رحمن — شاهکار مقام صبا', m:'سبع', id:'Obn1m', p:'https://static.cdn.asset.aparat.com/avt/11566779-5349-l__1195.jpg?width=900&quality=90&secret=HtQVyl0vNJIiTrDNa_xL7A', dur:69, ty:'video'},
+    {t:'سوره قمر و رحمن (ایران)', m:'نهاوند', id:'q4QY0', p:'https://static.cdn.asset.aparat.com/avt/51828656-2002-l__3198.jpg?width=900&quality=90&secret=MNch4I8ZUoUV6_wNSOf_LQ', dur:1743, ty:'video'},
+    {t:'سوره اسراء — قرائت کمیاب و بدیع', m:'حجاز', id:'B9psq', p:'https://static.cdn.asset.aparat.com/avt/52624434-9341-l__6265.jpg?width=900&quality=90&secret=Axnb8WBUXO6bv-H7-e3jyg', dur:754, ty:'video'},
+    {t:'تلاوت تصویری استاد غلوش', m:'بیات', id:'l34ggc9', p:'https://static.cdn.asset.aparat.com/avt/22782634-6197-l__1411.jpg?width=900&quality=90&secret=PgO62PJ4GbcPagsv9VTKRA', dur:1118, ty:'video'}
+  ]
+},
+{
+  key:'saeedmoslem', short:'سعید مسلم', name:'سعید مسلم', country:' مصر',
+  tagline:'قاری نابینا؛ مشهور به شیخ بدوی', photo:'images/saeedmoslem.jpg',
+  bio:[
+    'عنتر سعید مسلم (۱۹۳۶–۲۰۰۲) در ۱۷ نوامبر ۱۹۳۶ در روستای العمه از توابع قطور در استان غربیه مصر به دنیا آمد. یک‌ساله بود که در پی یک بیماری چشمی ساده و درمان نادرست آن با داروهای سنتی، بینایی‌اش را از دست داد؛ اما همین نابینایی حس لحنی ظریفش را دوچندان کرد. در هشت‌سالگی حافظ کل قرآن شد، دوازده‌ساله در محافل و شب‌های مذهبی تلاوت را آغاز کرد و نزد استادان فن مقام‌های لحن را آموخت؛ حتی نواختن عود، کمانچه و نی را نیز فراگرفت.',
+    'این آگاهی عمیق از نغمه، اجراهای او را به نمونه‌های اعلای قرائت مجلدی بدل کرد؛ قرائت‌های تحقیقش از دهه‌های میانی قرن گذشته سال‌ها از رادیو قرآن ایران پخش شد و در ایران با نام «شیخ بدوی» شناخته می‌شود. نام او حتی مرزهای مصر را درنوردید و در میان دوستداران قرآن در سودان نیز محبوب است؛ تلاوت سوره‌هایی چون یوسف، طه، غافر و شعراء از او هنوز از شاهکارهای قرائت مجلدی به شمار می‌رود.',
+    'او از قاریان کمیابی است که درباره‌اش کتاب نوشته‌اند؛ کتاب «الکروان الممنوع» اثر روزنامه‌نگار مصری طایی الدیب (۲۰۲۰) به زندگی و میراث او پرداخته است. عنتر مسلم پدر ۲۱ فرزند بود و فرزندش شیخ سمیر نیز قاری مشهوری شد. وی در ۶ سپتامبر ۲۰۰۲ در ۶۵سالگی دیده از جهان فروبست.',
+  ],
+  videos:[
+    {t:'تلاوت تصویری کمیاب که هیچ‌جا پخش نشده', m:'نهاوند', id:'Jmsn3', p:'https://static.cdn.asset.aparat.com/avt/483111-8505-l__8505.jpg?width=900&quality=90&secret=chD1v2xehnNuwXwGcYjmgA', dur:1439, ty:'video'},
+    {t:'دارابکلا — سوره یوسف (ایران)', m:'حجاز', id:'a11wt89', p:'https://static.cdn.asset.aparat.com/avt/2442772-1128-l__8500.jpg?width=900&quality=90&secret=QJZOnm3XtRQjILPwsRw7eg', dur:3358, ty:'video'},
+    {t:'سوره قیامت — قرائت فوق‌العاده محشر', m:'بیات', id:'c5040jw', p:'https://static.cdn.asset.aparat.com/avt/52518182-5533-l__8277.jpg?width=900&quality=90&secret=IwjzbxbeEestQUK1REPDVg', dur:1695, ty:'video'},
+    {t:'مقطع نادر و بسیار زیبا', m:'رست', id:'t322zqr', p:'https://static.cdn.asset.aparat.com/avt/1713985-2143-l__2143.jpg?width=900&quality=90&secret=dUD0pon6_oAVjqybQpxiwA', dur:85, ty:'video'}
+  ]
+},
+{
+  key:'abolghasemi', short:'ابوالقاسمی', name:'احمد ابوالقاسمی', country:' ایران',
+  tagline:'استاد برجسته تلاوت و ترتیل', photo:'images/abolghasemi.jpg',
+  bio:[
+    'احمد ابوالقاسمی در ۱۰ خرداد ۱۳۴۷ در خانواده‌ای مذهبی در جنوب غربی تهران به دنیا آمد؛ جانباز دفاع مقدس است و امروز یکی از چهره‌های شاخص قرائت ایران به شمار می‌رود. نخستین کلاس قرآن را در سال ۱۳۵۶ در مسجد امام جعفر صادق(ع) محله‌شان گذراند اما به‌دلیل کم‌رویی، نخستین تلاوت رسمی‌اش را پنج سال بعد در رمضان ۱۳۶۱ پیش استاد جابر جلیلی انجام داد؛ تلاوتی که با تشویق گرم استاد روبه‌رو شد و راهش را به محضر حاج محمد غفاری گشود.',
+    'از سال ۱۳۶۶ با استاد خدام‌حسینی همراه شد و به‌سرعت در مسابقات استانی و کشوری — از انتخاب‌های اوقاف تا دوره‌های بین‌المللی — درخشید؛ از جمله مقام نخست مسابقات بین‌المللی قرآن مالزی. او مدرک درجه یک تلاوت (معادل دکترا) و درجه یک آموزش تلاوت دارد، سال‌هاست مدیر مرکز آموزش قرآن حرم حضرت عبدالعظیم حسنی(ع) است و سابقه ریاست رادیو قرآن و عضویت در شورای عالی قرآن را در کارنامه دارد.',
+    'ابوالقاسمی همچنین سال‌هاست به‌عنوان کارشناس و داور برنامه تلویزیونی «محفل» چهره‌ای آشنا برای خانه‌های ایرانی است و قرائت‌هایش در محافل بین‌المللی، به قدرت لحن و تسلط بر مکاتب قرائت ایرانی اعتبار جهانی بخشیده است.',
+  ],
+  videos:[
+    {t:'مسابقات بین‌المللی قرآن', m:'رست', id:'b27ri1q', p:'https://static.cdn.asset.aparat.com/avt/4311079-7948-l__7216.jpg?width=900&quality=90&secret=GnDulNlLOaauGGQF52Jh1w', dur:839, ty:'video'},
+    {t:'قرائت قرآن کریم', m:'نهاوند', id:'y195m6v', p:'https://static.cdn.asset.aparat.com/avt/20470867-2685-l__7349.jpg?width=900&quality=90&secret=K8-bKXLJGUHMo5EeAUhyTQ', dur:731, ty:'video'},
+    {t:'مقطع تلاوت استاد', m:'بیات', id:'h25oqfv', p:'https://static.cdn.asset.aparat.com/avt/52985828-2976-l__2706.jpg?width=900&quality=90&secret=5T4ja4Ks7WJPH-LeyeSlkQ', dur:115, ty:'video'},
+    {t:'سوره مریم آیات ۲۷ تا ۳۰', m:'عجم', id:'rvk24w8', p:'https://static.cdn.asset.aparat.com/avt/63496424-1884-l__5989.jpg?width=900&quality=90&secret=JIs2TEi1s8uBmGzh7tl8Gg', dur:85, ty:'video'}
+  ]
+},
+{
+  key:'helw', short:'حسنین الحلو', name:'حسنین الحلو', country:' عراق',
+  tagline:'خادم القرآن — قرائت خاشع و عاطفی', photo:'images/helw.jpg',
+  bio:[
+    'السید حسنین جعفر حسن الحلو، متولد ۱۲ اکتبر ۱۹۸۴ در استان بصره عراق، قاری و مؤذن دو حرم مطهر امام حسین(ع) و عباس(ع) است. در خانواده‌ای اهل قرآن بزرگ شد: پدرش مدیر مدرسه و نخستین مشوقش بود و مادرش حافظه قرآن است. سال ۱۹۹۱ در جریان انتفاضه شعبانیه، خانواده از عراق به ایران مهاجرت کرد و سال‌های رشد قرآنی او در ایران گذشت.',
+    'آشنایی جدی‌اش با تلاوت در ۱۶سالگی و با شنیدن ضبطی از شیخ محمد محمود الطبلاوی آغاز شد؛ شیفتگی‌ای که او را به جلسات آموزش تلاوت در قم کشاند و سپس از سال ۲۰۰۴ محضر شیخ الشحات محمد انور — استاد بزرگ مصر — درهای تازه‌ای پیش رویش گشود؛ همان استادی که خودش رمز دستیابی‌اش به رتبه‌های برتر جهانی و داخلی می‌داند.',
+    'حسنین الحلو در سال ۲۰۰۴ مقام نخست جهانی تلاوت را به دست آورد و در سال ۲۰۰۵ نخستِ عراق شد؛ امروز از محبوب‌ترین قاریان عراق به شمار می‌رود و قرائت‌های خاشعش در حسینیه‌ها و حرم‌های کربلا — به‌ویژه شب‌های محرم و ماه رمضان — آمیزه‌ای از عاطفه عراقی و مکاتب قرائت است.',
+  ],
+  videos:[
+    {t:'تلاوت حامد شاکرنژاد و حسنین الحلو — محفل', m:'نهاوند', id:'k53iya3', p:'https://static.cdn.asset.aparat.com/avt/57836388-1864-l__4694.jpg?width=900&quality=90&secret=QgQz_eadPBrXDv1Xx6fO1A', dur:43, ty:'video'},
+    {t:'تلاوت زیبا در محفل', m:'حجاز', id:'t568g4t', p:'https://static.cdn.asset.aparat.com/avt/58407532-1823-l__8592.jpg?width=900&quality=90&secret=X46M19z4QyaC-NPz-2wj6g', dur:75, ty:'video'},
+    {t:'تلاوت دلنشین', m:'بیات', id:'wqKFk', p:'https://static.cdn.asset.aparat.com/avt/57951126-3875-l__4323.jpg?width=900&quality=90&secret=hd_YllE5I7UYIE4Wf62iKw', dur:27, ty:'video'},
+    {t:'سوره توبه آیه ۱۱۷', m:'رست', id:'avkqj48', p:'https://static.cdn.asset.aparat.com/avt/65152897-3192-l__9389.jpg?width=900&quality=90&secret=ycKu-u_6B_DvstgyDJ80lg', dur:74, ty:'video'}
+  ]
+},
+{
+  key:'shakernejad', short:'شاکرنژاد', name:'حامد شاکرنژاد', country:' ایران',
+  tagline:'قاری بین‌المللی؛ حافظ کل قرآن', photo:'images/shakernejad.jpg',
+  bio:[
+    'حامد شاکرنژاد، متولد فروردین ۱۳۶۲ در مشهد، قاری بین‌المللی و حافظ کل قرآن است. در دوازده‌سالگی — ۱۵ مارس ۱۹۹۶ — در مسابقات جهانی قرائت قرآن در عربستان مقام نخست را به دست آورد؛ پاداش پادشاه فهد به این قهرمان نوجوان، یک‌ساعت حضور در خانه کعبه بود؛ تجربه‌ای کم‌نظیر برای پسری از مشهد.',
+    'او در افتتاحیه اجلاس سران اکو با تلاوت آیاتی از سوره حجرات خواند و دعوت‌های قرائت از کشورهایی چون پاکستان، قطر و امارات در کارنامه دارد؛ اجراهایش در محافل و مسابقات بین‌المللی — از ایران تا عراق و امارات — به تسلط بر مقام‌های گوناگون لحن شهرت یافته است و تلاوت معروفش از سوره انبیاء از قطعه‌های ماندگار قرائت ایرانی در فضای مجازی است.',
+    'امروز او مدیر طرح ملی تلاوت است و به‌عنوان مبلّغ و سفیر قرآنی به کشورهای مختلف اسلامی و حتی غربی سفر می‌کند؛ چهره‌ای که مسیر قرائت ایرانی را در سطح بین‌المللی نمایندگی می‌کند.',
+  ],
+  videos:[
+    {t:'مسابقات بین‌المللی — سال‌های نوجوانی', m:'حجاز', id:'j761ed9', p:'https://static.cdn.asset.aparat.com/avt/4759862-4649-l__8512.jpg?width=900&quality=90&secret=7PEqmbNvae7W3Z_fEBMsZQ', dur:724, ty:'video'},
+    {t:'سوره‌های محمد و فتح در حضور مقام معظم رهبری', m:'نهاوند', id:'avu40ge', p:'https://static.cdn.asset.aparat.com/avt/61946688-9515-l__2628.jpg?width=900&quality=90&secret=clj5nG5ehno0oVrnxKm16w', dur:1053, ty:'video'},
+    {t:'تلاوت افتخاری سی‌وششمین مسابقات بین‌المللی ۱۳۹۸', m:'رست', id:'93RgU', p:'https://static.cdn.asset.aparat.com/avt/14510633-8397-l__2261.jpg?width=900&quality=90&secret=dyuJ7lMAyFLneWTJNfo9xw', dur:1452, ty:'video'},
+    {t:'تلاوت مجلسی در عراق', m:'عجم', id:'oqqd75n', p:'https://static.cdn.asset.aparat.com/avt/63551749-7592-l__1979.jpg?width=900&quality=90&secret=W6riQ4WSZoatxWLyWXa05g', dur:2858, ty:'video'}
+  ]
+}
+];
+
+/* ===== آیه برگزیده تصادفی ===== */
+const VERSES = [
+  {a:'إِنَّ مَعَ الْعُسْرِ يُسْرًا', s:'شرح', n:'۶'},
+  {a:'يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ۚ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ', s:'بقره', n:'۱۵۳'},
+  {a:'وَقُل رَّبِّ زِدْنِي عِلْمًا', s:'طه', n:'۱۱۴'},
+  {a:'قَدْ أَفْلَحَ الْمُؤْمِنُونَ', s:'مؤمنون', n:'۱'},
+  {a:'يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ ارْجِعِي إِلَى رَبِّكِ رَاضِيَةً مَّرْضِيَّةً', s:'فجر', n:'۲۷–۲۸'},
+  {a:'وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَل مِّن مُّدَّكِرٍ', s:'قمر', n:'۱۷'},
+  {a:'إِنَّ فِي ذَٰلِكَ لَذِكْرَىٰ لِمَن كَانَ لَهُ قَلْبٌ أَوْ أَلْقَى السَّمْعَ وَهُوَ شَهِيدٌ', s:'ق', n:'۳۷'},
+  {a:'وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا', s:'طلاق', n:'۲'},
+  {a:'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ', s:'رعد', n:'۲۸'},
+  {a:'إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ', s:'قدر', n:'۱'},
+  {a:'يُثَبِّتُ اللَّهُ الَّذِينَ آمَنُوا بِالْقَوْلِ الثَّابِتِ', s:'ابراهیم', n:'۲۷'},
+  {a:'وَتَوَكَّلْ عَلَى الْحَيِّ الَّذِي لَا يَمُوتُ', s:'فرقان', n:'۵۸'}
+];
+const vPick = VERSES[Math.floor(Math.random() * VERSES.length)];
+document.getElementById('verseText').textContent = vPick.a;
+document.getElementById('verseRef').innerHTML = 'سوره <b>' + vPick.s + '</b> — آیه <b>' + vPick.n + '</b>';
+
+/* ===== مودال قاری‌ها ===== */
+const overlay = document.getElementById('qariModal');
+const cards = document.querySelectorAll('.gallery .card');
+
+function trackHTML(item, type){
+  const isN = (item.m === 'نهاوند' || item.m === 'چندمقامی');
+  return '<div class="track">' +
+    '<div class="thumb" data-vid="' + item.id + '">' +
+      '<img src="' + item.p + '" alt="" loading="lazy">' +
+      '<div class="play-btn"><span>▶</span></div>' +
+      '<span class="type-badge">' + (type === 'audio' ? ' صوت' : ' فیلم') + '</span>' +
+    '</div>' +
+    '<div class="track-meta">' +
+      '<div class="track-title">' + item.t + '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function fmtDur(sec){
+  if(!sec) return '';
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return m + ':' + (s < 10 ? '0' : '') + s;
+}
+
+function openQari(i){
+  const q = QARIS[i];
+  if(!q) return;
+  document.getElementById('mPhoto').src = q.photo;
+  document.getElementById('mName').textContent = q.name;
+  document.getElementById('mCountry').textContent = q.country;
+  document.getElementById('mTagline').textContent = q.tagline;
+  document.getElementById('mBio').innerHTML = q.bio.map(p => '<p>' + p + '</p>').join('');
+  document.getElementById('mVideos').innerHTML = q.videos.map(v => trackHTML(v, 'video')).join('');
+  document.getElementById('mVideosTitle').textContent = '🎬 بهترین تلاوت‌های ' + q.short;
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  overlay.scrollTop = 0;
+}
+
+function closeQari(){
+  overlay.classList.remove('open');
+  overlay.querySelectorAll('iframe').forEach(f => f.remove());
+  document.body.style.overflow = '';
+}
+
+cards.forEach((c, i) => {
+  c.addEventListener('click', () => openQari(i));
+});
+
+document.getElementById('modalClose').addEventListener('click', e => { e.stopPropagation(); closeQari(); });
+overlay.addEventListener('click', e => {
+  const th = e.target.closest('.thumb');
+  if(th){
+    e.stopPropagation();
+    const iframe = document.createElement('iframe');
+    iframe.src = 'https://www.aparat.com/video/video/embed/videohash/' + th.dataset.vid + '/vt/frame';
+    iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
+    iframe.allowFullscreen = true;
+    iframe.title = 'پخش تلاوت';
+    th.innerHTML = '';
+    th.appendChild(iframe);
+    return;
+  }
+  if(e.target === overlay) closeQari();
+});
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeQari(); });
+</script>
+
+</body>
+</html>
